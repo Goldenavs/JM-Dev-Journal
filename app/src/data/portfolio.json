@@ -402,6 +402,53 @@
       ]
     }
   ],
+  "achievements": [
+    {
+      "id": "ach-ibpap-hackit-2026",
+      "category": "hackathons",
+      "title": "IBPAP Can You HackIT 2026",
+      "organization": "Team L1ghtbyte",
+      "year": "2026",
+      "result": "2nd Place Overall",
+      "description": "Built Tingog, an offline ESP-NOW purok disaster reporting device paired with an AI triage dashboard for zero-internet barangay response."
+    },
+    {
+      "id": "ach-mcia-cebi-hacks",
+      "category": "hackathons",
+      "title": "Mactan-Cebu International Airport CEB-i Hacks",
+      "organization": "Team D4rkbyte",
+      "year": "2026",
+      "result": "Top 10 Finalist",
+      "description": "Designed and pitched a rapid airport operations prototype alongside Team D4rkbyte against regional university and industry squads."
+    },
+    {
+      "id": "ach-cpp-cpe-challenge",
+      "category": "competitions",
+      "title": "C++ CPE Challenge",
+      "organization": "University of Cebu – Main",
+      "year": "2026",
+      "result": "CIT-U Representative",
+      "description": "Competed in timed C++ algorithmic problem-solving representing CIT-U Computer Engineering."
+    },
+    {
+      "id": "ach-teknoy-geas-gauntlet",
+      "category": "competitions",
+      "title": "TEKNOY GEAS Gauntlet 2026",
+      "organization": "CIT-U Computer Engineering",
+      "year": "2026",
+      "result": "Engineering Quizzer",
+      "description": "Competed in multidisciplinary General Engineering & Applied Sciences quiz bowl covering mathematics, physics, and engineering fundamentals."
+    },
+    {
+      "id": "ach-datacamp-ai-fundamentals",
+      "category": "certificates",
+      "title": "AI Fundamentals Certification",
+      "organization": "DataCamp",
+      "year": "2026",
+      "result": "Certified",
+      "description": "Covers generative AI workflows, prompt engineering, model evaluation, and responsible AI deployment."
+    }
+  ],
   "skills": [
     {
       "index": "01",

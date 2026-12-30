@@ -83,10 +83,23 @@ export interface DevDiaryEntry {
   message: string;
 }
 
+export type AchievementCategory = 'hackathons' | 'competitions' | 'certificates';
+
+export interface AchievementItem {
+  id: string;
+  category: AchievementCategory;
+  title: string;
+  organization: string;
+  year: string;
+  result: string;
+  description?: string;
+}
+
 export interface PortfolioData {
   profile: Profile;
   projects: Project[];
   timeline: ExperienceItem[];
+  achievements: AchievementItem[];
   skills: SkillsGroup[];
   lore: LoreItem[];
   devDiary: DevDiaryEntry[];

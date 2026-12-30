@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export const SECTION_IDS = ['hero', 'work', 'about', 'skills', 'experience', 'contact'] as const;
+export const SECTION_IDS = ['hero', 'projects', 'about', 'achievements', 'contact'] as const;
 
 export type SectionId = (typeof SECTION_IDS)[number];
 
