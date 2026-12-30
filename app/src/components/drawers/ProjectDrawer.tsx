@@ -8,10 +8,24 @@ interface ProjectDrawerContentProps {
   onClose: () => void;
 }
 
+const sectionReveal = {
+  hidden: { opacity: 0, y: 10 },
+  visible: (step: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.2,
+      delay: step * 0.04,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+};
+
 function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideState, setSlideState] = useState({ index: 0, direction: 1 });
   const images = project.images;
   const totalImages = images.length;
+  const activeIndex = slideState.index;
   const currentImage = images[activeIndex] ?? null;
 
   const isFlagshipOrAward =
@@ -31,10 +45,16 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
       if (totalImages > 1) {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          setActiveIndex((prev) => (prev - 1 + totalImages) % totalImages);
+          setSlideState((prev) => ({
+            index: (prev.index - 1 + totalImages) % totalImages,
+            direction: -1,
+          }));
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          setActiveIndex((prev) => (prev + 1) % totalImages);
+          setSlideState((prev) => ({
+            index: (prev.index + 1) % totalImages,
+            direction: 1,
+          }));
         }
       }
     };
@@ -48,12 +68,18 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
 
   const handlePrev = () => {
     if (totalImages <= 1) return;
-    setActiveIndex((prev) => (prev - 1 + totalImages) % totalImages);
+    setSlideState((prev) => ({
+      index: (prev.index - 1 + totalImages) % totalImages,
+      direction: -1,
+    }));
   };
 
   const handleNext = () => {
     if (totalImages <= 1) return;
-    setActiveIndex((prev) => (prev + 1) % totalImages);
+    setSlideState((prev) => ({
+      index: (prev.index + 1) % totalImages,
+      direction: 1,
+    }));
   };
 
   return (
@@ -69,35 +95,45 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
     >
       {/* Top Sticky Bar */}
       <div className="flex items-center justify-between gap-4 border-b border-border-hairline bg-bg-dark px-6 py-4">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-mono text-xs font-medium tracking-[0.18em] text-text-dark-muted">
             CASE STUDY // {project.index}
+          </span>
+          <span aria-hidden="true" className="font-mono text-xs text-border-hairline">
+            ·
           </span>
           <span
             className={
               isFlagshipOrAward
-                ? 'inline-flex items-center border border-accent-primary/40 bg-accent-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide text-accent-primary'
-                : 'inline-flex items-center border border-border-hairline px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-text-dark-muted'
+                ? 'font-mono text-xs font-medium tracking-wide text-accent-primary'
+                : 'font-mono text-xs tracking-wide text-text-dark-muted'
             }
           >
             {project.awardOrTag}
           </span>
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.94 }}
           onClick={onClose}
           aria-label="Close project case study"
           className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border-hairline bg-bg-dark text-text-dark-muted transition-colors duration-150 ease-out hover:border-text-dark-muted/50 hover:bg-bg-elevated hover:text-text-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
         >
           <X aria-hidden="true" className="h-5 w-5" />
-        </button>
+        </motion.button>
       </div>
 
       {/* Scrollable Case Study Content */}
       <div className="flex-1 space-y-8 overflow-y-auto px-6 py-8 sm:px-8">
         {/* Title & Summary */}
-        <header className="space-y-3">
+        <motion.header
+          custom={0}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-3"
+        >
           <h2
             id="project-drawer-title"
             className="font-display text-3xl font-semibold tracking-tight text-text-dark-primary sm:text-4xl"
@@ -105,10 +141,16 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
             {project.title}
           </h2>
           <p className="text-base leading-relaxed text-text-dark-muted">{project.oneLiner}</p>
-        </header>
+        </motion.header>
 
         {/* Role & Timeline Metadata */}
-        <div className="grid grid-cols-1 gap-4 border-y border-border-hairline py-4 sm:grid-cols-2">
+        <motion.div
+          custom={1}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 gap-4 border-y border-border-hairline py-4 sm:grid-cols-2"
+        >
           <div className="space-y-1">
             <p className="font-mono text-[11px] tracking-[0.16em] text-text-dark-muted uppercase">
               Role
@@ -121,13 +163,20 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
             </p>
             <p className="font-mono text-sm text-text-dark-primary">{project.timeline}</p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Action Links */}
         {(project.links.live || project.links.github) && (
-          <div className="flex flex-wrap gap-3">
+          <motion.div
+            custom={2}
+            variants={sectionReveal}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-wrap gap-3"
+          >
             {project.links.live && (
-              <a
+              <motion.a
+                whileTap={{ scale: 0.98 }}
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -135,10 +184,11 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
               >
                 <span>Live Deployment</span>
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </motion.a>
             )}
             {project.links.github && (
-              <a
+              <motion.a
+                whileTap={{ scale: 0.98 }}
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -147,14 +197,21 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
                 <Code2 aria-hidden="true" className="h-4 w-4 text-accent-primary" />
                 <span>View on GitHub</span>
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </motion.a>
             )}
-          </div>
+          </motion.div>
         )}
 
         {/* Editorial Placeholder Media Carousel */}
         {currentImage && (
-          <section aria-label="Project media gallery" className="space-y-3">
+          <motion.section
+            custom={3}
+            variants={sectionReveal}
+            initial="hidden"
+            animate="visible"
+            aria-label="Project media gallery"
+            className="space-y-3"
+          >
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] tracking-[0.16em] text-text-dark-muted uppercase">
                 Visual Plates // {String(activeIndex + 1).padStart(2, '0')} of{' '}
@@ -181,86 +238,124 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
                   }}
                 />
 
-                {/* Editorial frame corner markers & plate metadata */}
-                <div className="relative z-10 flex h-full flex-col justify-between border border-dashed border-border-hairline/90 p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="border border-accent-primary/40 bg-accent-primary/10 px-2 py-0.5 font-mono text-[11px] tracking-wider text-accent-primary">
-                      FIG {project.index}.{String(activeIndex + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-mono text-[11px] tracking-wider text-text-dark-muted uppercase">
-                      16:9 · WebP Slot
-                    </span>
-                  </div>
+                {/* Animated slide plate */}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={currentImage.id}
+                    initial={{ opacity: 0, x: slideState.direction * 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: slideState.direction * -18 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative z-10 flex h-full flex-col justify-between border border-dashed border-border-hairline/90 p-4 sm:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-medium tracking-wider text-accent-primary">
+                        FIG {project.index}.{String(activeIndex + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-mono text-[11px] tracking-wider text-text-dark-muted uppercase">
+                        16:9 · WebP Slot
+                      </span>
+                    </div>
 
-                  <div className="my-auto py-3 text-center">
-                    <p className="font-mono text-xs tracking-[0.14em] text-text-dark-primary uppercase">
-                      {currentImage.label}
-                    </p>
-                    <p className="mt-1 font-mono text-[11px] text-text-dark-muted">
-                      id: {currentImage.id}
-                    </p>
-                  </div>
+                    <div className="my-auto py-3 text-center">
+                      <p className="font-mono text-xs tracking-[0.14em] text-text-dark-primary uppercase">
+                        {currentImage.label}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-text-dark-muted">
+                        id: {currentImage.id}
+                      </p>
+                    </div>
 
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-widest text-text-dark-muted uppercase">
-                    <span>{project.title}</span>
-                    <span>{project.year}</span>
-                  </div>
-                </div>
+                    <div className="flex items-center justify-between font-mono text-[10px] tracking-widest text-text-dark-muted uppercase">
+                      <span>{project.title}</span>
+                      <span>{project.year}</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
               {/* Caption + Carousel Controls */}
               <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-relaxed text-text-dark-muted">
-                  {currentImage.caption}
-                </p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={currentImage.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="text-xs leading-relaxed text-text-dark-muted"
+                  >
+                    {currentImage.caption}
+                  </motion.p>
+                </AnimatePresence>
 
                 {totalImages > 1 && (
                   <div className="flex shrink-0 items-center gap-2">
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.94 }}
                       onClick={handlePrev}
                       aria-label="Previous project visual"
                       className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border-hairline bg-bg-dark text-text-dark-primary transition-colors duration-150 ease-out hover:border-accent-primary/60 hover:text-accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
                     >
                       <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-                    </button>
-                    <button
+                    </motion.button>
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.94 }}
                       onClick={handleNext}
                       aria-label="Next project visual"
                       className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border-hairline bg-bg-dark text-text-dark-primary transition-colors duration-150 ease-out hover:border-accent-primary/60 hover:text-accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
                     >
                       <ChevronRight aria-hidden="true" className="h-4 w-4" />
-                    </button>
+                    </motion.button>
                   </div>
                 )}
               </div>
             </div>
-          </section>
+          </motion.section>
         )}
 
         {/* Problem Statement */}
-        <section className="space-y-2.5">
+        <motion.section
+          custom={4}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-2.5"
+        >
           <h3 className="font-mono text-xs tracking-[0.18em] text-accent-primary uppercase">
             01 / Problem Statement
           </h3>
           <p className="text-sm leading-relaxed text-text-dark-primary/90 sm:text-base">
             {project.problem}
           </p>
-        </section>
+        </motion.section>
 
         {/* System Architecture */}
-        <section className="space-y-2.5 border-t border-border-hairline pt-6">
+        <motion.section
+          custom={5}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-2.5 border-t border-border-hairline pt-6"
+        >
           <h3 className="font-mono text-xs tracking-[0.18em] text-accent-primary uppercase">
             02 / System Architecture
           </h3>
           <p className="text-sm leading-relaxed text-text-dark-primary/90 sm:text-base">
             {project.architecture}
           </p>
-        </section>
+        </motion.section>
 
         {/* Key Engineering Trade-offs */}
-        <section className="space-y-3 border-t border-border-hairline pt-6">
+        <motion.section
+          custom={6}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-3 border-t border-border-hairline pt-6"
+        >
           <h3 className="font-mono text-xs tracking-[0.18em] text-accent-primary uppercase">
             03 / Key Engineering Trade-offs
           </h3>
@@ -277,10 +372,16 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
 
         {/* Full Tech Stack */}
-        <section className="space-y-3 border-t border-border-hairline pt-6 pb-4">
+        <motion.section
+          custom={7}
+          variants={sectionReveal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-3 border-t border-border-hairline pt-6 pb-4"
+        >
           <h3 className="font-mono text-xs tracking-[0.18em] text-accent-primary uppercase">
             04 / Tech Stack
           </h3>
@@ -294,7 +395,7 @@ function ProjectDrawerContent({ project, onClose }: ProjectDrawerContentProps) {
               </span>
             ))}
           </div>
-        </section>
+        </motion.section>
       </div>
     </motion.aside>
   );

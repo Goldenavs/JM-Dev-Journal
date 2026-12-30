@@ -15,18 +15,32 @@ function matchesCategory(project: Project, category: ProjectCategory): boolean {
 
 interface ProjectRowProps {
   project: Project;
+  index: number;
   onSelect: (project: Project) => void;
 }
 
-function ProjectRow({ project, onSelect }: ProjectRowProps) {
+function ProjectRow({ project, index, onSelect }: ProjectRowProps) {
   const isFlagshipOrAward =
     project.featured || /place|award|capstone|ojt|finalist/i.test(project.awardOrTag);
 
   return (
-    <button
+    <motion.button
+      layout
       type="button"
       onClick={() => onSelect(project)}
-      className="group block w-full min-h-11 border border-border-hairline bg-bg-dark p-6 text-left transition-colors duration-150 ease-out hover:border-text-dark-muted/40 hover:bg-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary sm:p-7"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.2,
+        delay: Math.min(index * 0.04, 0.16),
+        ease: [0.16, 1, 0.3, 1],
+        layout: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
+      }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.995 }}
+      className="group block w-full min-h-11 border border-border-hairline bg-bg-dark/65 p-6 text-left backdrop-blur-sm transition-colors duration-150 ease-out hover:border-text-dark-muted/40 hover:bg-bg-elevated/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary sm:p-7"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start md:gap-6">
         {/* 1. Mono Index */}
@@ -48,20 +62,24 @@ function ProjectRow({ project, onSelect }: ProjectRowProps) {
           <p className="text-sm leading-relaxed text-text-dark-muted">{project.oneLiner}</p>
         </div>
 
-        {/* 3. 3–4 Core Tech Stack Pills */}
-        <div className="flex flex-wrap gap-2 md:col-span-3 md:pt-1">
-          {project.stack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="border border-border-hairline bg-bg-elevated/60 px-2.5 py-1 font-mono text-[11px] tracking-tight text-text-dark-muted transition-colors duration-150 ease-out group-hover:border-text-dark-muted/30 group-hover:text-text-dark-primary"
-            >
-              {tech}
+        {/* 3. 3–4 Core Tech Stack (minimal inline mono list) */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-tight text-text-dark-muted md:col-span-3 md:pt-1">
+          {project.stack.slice(0, 4).map((tech, techIndex) => (
+            <span key={tech} className="inline-flex items-center gap-2">
+              {techIndex > 0 && (
+                <span aria-hidden="true" className="text-border-hairline">
+                  /
+                </span>
+              )}
+              <span className="transition-colors duration-150 ease-out group-hover:text-text-dark-primary">
+                {tech}
+              </span>
             </span>
           ))}
         </div>
 
-        {/* 4. Year + Award/Tag Badge + Hover Arrow */}
-        <div className="flex flex-wrap items-center justify-between gap-2 md:col-span-3 md:flex-col md:items-end md:justify-start md:gap-2.5 md:pt-0.5">
+        {/* 4. Year + Award/Tag + Hover Arrow */}
+        <div className="flex flex-wrap items-center justify-between gap-2 md:col-span-3 md:flex-col md:items-end md:justify-start md:gap-1.5 md:pt-0.5">
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs tracking-wider text-text-dark-muted">
               {project.year}
@@ -74,15 +92,15 @@ function ProjectRow({ project, onSelect }: ProjectRowProps) {
           <span
             className={
               isFlagshipOrAward
-                ? 'inline-flex items-center border border-accent-primary/40 bg-accent-primary/10 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wide text-accent-primary'
-                : 'inline-flex items-center border border-border-hairline px-2.5 py-1 font-mono text-[11px] tracking-wide text-text-dark-muted'
+                ? 'font-mono text-[11px] font-medium tracking-wide text-accent-primary md:text-right'
+                : 'font-mono text-[11px] tracking-wide text-text-dark-muted md:text-right'
             }
           >
             {project.awardOrTag}
           </span>
         </div>
       </div>
-    </button>
+    </motion.button>
   );
 }
 
@@ -108,26 +126,32 @@ export function WorkSection({ onSelectProject }: { onSelectProject: (project: Pr
 
   return (
     <section
-      id="work"
-      aria-labelledby="work-section-heading"
-      className="bg-bg-dark px-6 py-24 text-text-dark-primary sm:py-28"
+      id="projects"
+      aria-labelledby="projects-section-heading"
+      className="bg-transparent px-6 py-24 text-text-dark-primary sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end md:justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end md:justify-between"
+        >
           <div className="space-y-3">
             <p className="font-mono text-xs tracking-[0.2em] text-accent-primary uppercase">
-              01 / SELECTED WORK
+              01 / PROJECTS
             </p>
             <h2
-              id="work-section-heading"
+              id="projects-section-heading"
               className="font-display text-3xl font-semibold tracking-tight text-text-dark-primary sm:text-5xl"
             >
-              Selected Work
+              Selected Projects
             </h2>
           </div>
 
-          {/* 4 Category Filter Pills */}
+          {/* 4 Category Filter Controls */}
           <div
             role="group"
             aria-label="Filter projects by discipline"
@@ -136,12 +160,13 @@ export function WorkSection({ onSelectProject }: { onSelectProject: (project: Pr
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
-                <button
+                <motion.button
                   key={category}
                   type="button"
                   aria-pressed={isActive}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setActiveCategory(category)}
-                  className="relative inline-flex min-h-11 items-center justify-center border border-border-hairline px-4 py-2 font-mono text-xs tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+                  className="relative inline-flex min-h-11 items-center justify-center border border-border-hairline bg-bg-dark/60 px-4 py-2 font-mono text-xs tracking-wide backdrop-blur-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
                 >
                   {isActive && (
                     <motion.span
@@ -159,40 +184,62 @@ export function WorkSection({ onSelectProject }: { onSelectProject: (project: Pr
                   >
                     {category}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Featured Projects Tier */}
-        <div className="mt-10 space-y-6">
-          {featuredProjects.length > 0 ? (
-            featuredProjects.map((project) => (
-              <ProjectRow key={project.id} project={project} onSelect={onSelectProject} />
-            ))
-          ) : (
-            <div className="border border-border-hairline bg-bg-elevated/40 p-8 text-center">
-              <p className="font-mono text-xs tracking-wider text-text-dark-muted uppercase">
-                No featured builds in {activeCategory}.
-              </p>
-            </div>
-          )}
-        </div>
+        <motion.div layout className="mt-10 space-y-6">
+          <AnimatePresence mode="popLayout">
+            {featuredProjects.length > 0 ? (
+              featuredProjects.map((project, idx) => (
+                <ProjectRow
+                  key={project.id}
+                  project={project}
+                  index={idx}
+                  onSelect={onSelectProject}
+                />
+              ))
+            ) : (
+              <motion.div
+                key="empty-featured"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="border border-border-hairline bg-bg-dark/65 p-8 text-center backdrop-blur-sm"
+              >
+                <p className="font-mono text-xs tracking-wider text-text-dark-muted uppercase">
+                  No featured builds in {activeCategory}.
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
 
         {/* Expandable Archive Tier */}
         {archiveProjects.length > 0 && (
-          <div className="mt-10">
+          <motion.div
+            layout
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10"
+          >
             <div className="flex items-center justify-between border-t border-border-hairline pt-6">
               <span className="font-mono text-xs tracking-[0.16em] text-text-dark-muted uppercase">
                 Archive // {archiveProjects.length} Earlier{' '}
                 {archiveProjects.length === 1 ? 'Build' : 'Builds'}
               </span>
-              <button
+              <motion.button
                 type="button"
                 aria-expanded={showArchive}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setShowArchive((prev) => !prev)}
-                className="inline-flex min-h-11 items-center gap-2 border border-border-hairline bg-bg-dark px-4 py-2 font-mono text-xs tracking-wide text-text-dark-primary transition-colors duration-150 ease-out hover:border-accent-primary/60 hover:bg-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+                className="inline-flex min-h-11 items-center gap-2 border border-border-hairline bg-bg-dark/65 px-4 py-2 font-mono text-xs tracking-wide text-text-dark-primary backdrop-blur-sm transition-colors duration-150 ease-out hover:border-accent-primary/60 hover:bg-bg-elevated/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
               >
                 <span>{showArchive ? 'Hide Earlier Projects' : 'Show Earlier Projects'}</span>
                 <ChevronDown
@@ -201,7 +248,7 @@ export function WorkSection({ onSelectProject }: { onSelectProject: (project: Pr
                     showArchive ? 'rotate-180' : ''
                   }`}
                 />
-              </button>
+              </motion.button>
             </div>
 
             <AnimatePresence initial={false}>
@@ -214,13 +261,20 @@ export function WorkSection({ onSelectProject }: { onSelectProject: (project: Pr
                   transition={{ duration: 0.18, ease: 'easeOut' }}
                   className="mt-6 space-y-6"
                 >
-                  {archiveProjects.map((project) => (
-                    <ProjectRow key={project.id} project={project} onSelect={onSelectProject} />
-                  ))}
+                  <AnimatePresence mode="popLayout">
+                    {archiveProjects.map((project, idx) => (
+                      <ProjectRow
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        onSelect={onSelectProject}
+                      />
+                    ))}
+                  </AnimatePresence>
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         )}
       </div>
     </section>
