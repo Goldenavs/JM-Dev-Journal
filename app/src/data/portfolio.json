@@ -1,0 +1,496 @@
+{
+  "profile": {
+    "name": "John Michael Alinsub Nave",
+    "handle": "JM Nave",
+    "github": "Goldenavs",
+    "headline": "Computer Engineering Senior · Full-Stack, AI & Embedded IoT",
+    "subheadline": "BS Computer Engineering at CIT-U (Expected May 2027). Building resilient off-grid hardware, full-stack web & mobile platforms, and applied AI systems.",
+    "location": "Cebu City, Philippines",
+    "education": "BS Computer Engineering, CIT-U (Expected May 2027)",
+    "graduationTarget": "May 2027",
+    "email": "jm.nave@goldenavs.dev",
+    "resumeUrl": "/resume.pdf",
+    "v1ArchiveUrl": "https://github.com/Goldenavs/dev-journal",
+    "bio": [
+      "I am a Computer Engineering senior at Cebu Institute of Technology – University (CIT-U), graduating May 2027. I build end-to-end systems that bridge physical hardware and modern software—from custom FR4 LoRa PCBs and ESP32 firmware to TypeScript web apps, React Native clients, and AI-backed triage pipelines.",
+      "Outside coursework, I compete in C++ programming and engineering quiz bowls, lead hackathon teams, and ship production code across internships in enterprise .NET and remote AI backend engineering."
+    ],
+    "quickPitch": "Computer Engineering senior (CIT-U, May 2027) shipping full-stack web/mobile, applied AI, and embedded IoT systems—with OJT leadership at Alliance Software, Backend AI internship experience at FlyRank, and a 2nd Place finish at IBPAP Can You HackIT 2026.",
+    "socials": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Goldenavs",
+        "handle": "@Goldenavs"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/in/goldenavs",
+        "handle": "in/goldenavs"
+      },
+      {
+        "label": "LeetCode",
+        "href": "https://leetcode.com/u/Goldenavs",
+        "handle": "Goldenavs"
+      },
+      {
+        "label": "Discord",
+        "href": "https://discord.com/users/goldenavs",
+        "handle": "goldenavs"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "salbar",
+      "index": "01",
+      "title": "SALBAR",
+      "featured": true,
+      "category": ["Embedded / IoT", "Full-Stack"],
+      "year": "2026–2027",
+      "awardOrTag": "BSCpE Capstone",
+      "oneLiner": "Off-grid LoRa/ESP32 community disaster reporting terminal, custom FR4 PCB, gateway relay, and multi-platform command suite.",
+      "role": "Lead Systems & Full-Stack Engineer",
+      "timeline": "2026 – 2027 (Ongoing Capstone)",
+      "stack": [
+        "ESP32",
+        "LoRa SX1276/SX1262",
+        "KiCad FR4 PCB",
+        "Python",
+        "React",
+        "React Native (Expo)",
+        "TypeScript"
+      ],
+      "problem": "During typhoons and flash floods in Cebu, cellular towers and commercial power grids fail first—leaving barangays unable to transmit structured incident reports or coordinate rescue priority.",
+      "architecture": "Field terminals built on custom FR4 PCBs pair an ESP32 microcontroller with LoRa (SX1276/SX1262) transceivers to transmit compact binary distress packets over multi-kilometer off-grid links. A powered LoRa gateway receives packets and hands them to a Python relay service that validates, persists, and syncs incidents to a React command dashboard and a React Native (Expo) responder mobile app.",
+      "tradeoffs": [
+        "Chose sub-GHz LoRa point-to-gateway packets over mesh flooding to preserve battery life and deterministic airtime under heavy incident bursts.",
+        "Designed a fixed-width binary payload schema instead of JSON over RF to maximize link budget and range in dense urban terrain.",
+        "Decoupled the Python gateway relay from cloud availability with local store-and-forward buffering so no distress packet is dropped during intermittent backhaul."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "salbar-pcb",
+          "label": "Hardware // Custom FR4 PCB & Enclosure",
+          "caption": "SALBAR field terminal PCB layout integrating ESP32, LoRa transceiver, power regulation, and tactile incident triggers.",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "id": "salbar-architecture",
+          "label": "System // Off-Grid LoRa to Cloud Relay",
+          "caption": "End-to-end packet flow from LoRa field node through Python gateway relay to the React command dashboard and React Native app.",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "id": "salbar-dashboard",
+          "label": "Software // Command Dashboard & Mobile View",
+          "caption": "Live incident map, severity queue, and responder dispatch view across web and Expo mobile clients.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "tingog",
+      "index": "02",
+      "title": "Tingog",
+      "featured": true,
+      "category": ["Embedded / IoT", "AI"],
+      "year": "2026",
+      "awardOrTag": "2nd Place · IBPAP Can You HackIT 2026",
+      "oneLiner": "Offline ESP-NOW purok disaster reporting device paired with an AI triage dashboard for rapid barangay response.",
+      "role": "Embedded & AI Systems Engineer (Team L1ghtbyte)",
+      "timeline": "2026 (Hackathon Build)",
+      "stack": ["ESP32", "ESP-NOW", "C/C++", "Python", "Gemini API", "React", "TypeScript"],
+      "problem": "Local purok residents need a zero-setup, zero-internet way to signal emergencies and resource needs while responders need automated prioritization when dozens of reports arrive simultaneously.",
+      "architecture": "Low-cost ESP32 nodes communicate peer-to-peer over connectionless ESP-NOW without Wi-Fi routers or cellular SIMs, forwarding structured purok alerts to a base station. The base station feeds incoming reports into an AI triage pipeline that classifies urgency, deduplicates overlapping alerts, and surfaces actionable dispatch queues on a web dashboard.",
+      "tradeoffs": [
+        "Selected ESP-NOW over BLE or Wi-Fi SoftAP for sub-second wake-to-transmit latency and peer-to-peer range without router infrastructure.",
+        "Constrained LLM triage outputs to strict structured severity tiers with deterministic fallback rules so dispatchers never wait on free-form prose.",
+        "Prioritized physical tactile buttons on the purok unit over touchscreens for wet-hand usability during storms."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "tingog-device",
+          "label": "Hardware // Purok ESP-NOW Node",
+          "caption": "Compact ESP32 reporting prototype engineered for one-press emergency broadcasting over ESP-NOW.",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "id": "tingog-triage",
+          "label": "Interface // AI Triage Dashboard",
+          "caption": "Real-time barangay dispatch board ranking incoming purok alerts by AI-assessed urgency and resource need.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "esteroute-ai",
+      "index": "03",
+      "title": "EsteRoute.AI",
+      "featured": true,
+      "category": ["Full-Stack", "AI"],
+      "year": "2026",
+      "awardOrTag": "Civic AI Platform",
+      "oneLiner": "Agentic municipal floodway and estero blockage reporting & triage web application built with React, Vite, TypeScript, and Supabase.",
+      "role": "Full-Stack & AI Engineer",
+      "timeline": "2026",
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "AI Agents"
+      ],
+      "problem": "Urban floodways and esteros clog faster than manual municipal inspection schedules can track, while citizen reports arrive unstructured, unverified, and scattered across social media.",
+      "architecture": "Citizens submit geotagged estero blockage reports through a lightweight Vite + React + TypeScript web interface backed by Supabase Auth, Storage, and PostgreSQL. An agentic triage workflow validates report completeness, categorizes obstruction severity, and routes prioritized clearing tickets to municipal teams.",
+      "tradeoffs": [
+        "Used Supabase Row-Level Security and managed Postgres to eliminate custom auth boilerplate and keep deployment within $0 free-tier constraints.",
+        "Structured agentic triage around explicit state transitions (submitted → verified → routed) rather than autonomous actions so municipal staff retain final dispatch authority.",
+        "Kept the citizen submission form under four fields to reduce drop-off on low-bandwidth mobile connections."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "esteroute-map",
+          "label": "Interface // Floodway Triage Map",
+          "caption": "Municipal overview of reported estero blockages color-coded by agent-triaged severity and clearing status.",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "id": "esteroute-flow",
+          "label": "Workflow // Agentic Report Verification",
+          "caption": "Structured citizen report intake and automated severity classification pipeline backed by Supabase.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "alliance-ojt-library",
+      "index": "04",
+      "title": "Alliance Software OJT — Library Catalog System",
+      "featured": true,
+      "category": ["Full-Stack"],
+      "year": "Summer 2026",
+      "awardOrTag": "OJT · Project Manager & Frontend Lead",
+      "oneLiner": "Enterprise library catalog and circulation management system delivered by a 4-intern team on C#, ASP.NET Razor Pages, .NET 10, and SQL Server.",
+      "role": "Project Manager & Frontend Lead",
+      "timeline": "Jun – Jul 2026",
+      "stack": ["C#", "ASP.NET Razor Pages", ".NET 10", "SQL Server", "HTML/CSS", "JavaScript"],
+      "problem": "Manual cataloging, inconsistent borrowing logs, and slow title lookup created bottlenecks for library administrators managing multi-copy inventories and borrower accountability.",
+      "architecture": "Built on .NET 10 and ASP.NET Razor Pages with a normalized SQL Server schema covering titles, physical copies, reservations, loans, and role-based staff views. Led sprint planning, Git review workflows, and server-rendered UI architecture across a 4-intern engineering squad.",
+      "tradeoffs": [
+        "Adopted server-rendered Razor Pages over a separate SPA to match Alliance Software's enterprise .NET standards and ship full CRUD + validation faster within the OJT timeline.",
+        "Enforced relational constraints and transactional borrowing updates in SQL Server rather than application-only checks to prevent double-checkout race conditions.",
+        "Split UI components into reusable Razor partials early so all four interns could work in parallel without merge conflicts."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "alliance-catalog",
+          "label": "UI // Catalog Search & Availability Grid",
+          "caption": "Server-rendered ASP.NET Razor Pages catalog with instant filtering, copy status badges, and reservation controls.",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "id": "alliance-admin",
+          "label": "Workflow // Circulation & Role Dashboard",
+          "caption": "Librarian circulation desk for checkouts, returns, overdue tracking, and inventory audits on SQL Server.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "kandado",
+      "index": "05",
+      "title": "Kandado",
+      "featured": false,
+      "category": ["Embedded / IoT", "Full-Stack"],
+      "year": "2026",
+      "awardOrTag": "Cloud IoT Security",
+      "oneLiner": "ESP32 smart access control lock integrated with AWS IoT Core over mutual-TLS MQTT for remote auditing and actuation.",
+      "role": "Embedded & Cloud IoT Engineer",
+      "timeline": "2026",
+      "stack": ["ESP32", "AWS IoT Core", "MQTT", "C/C++", "PlatformIO", "React"],
+      "problem": "Conventional campus and room locks offer no remote audit trail or time-bounded access revocation when keys are shared across lab teams.",
+      "architecture": "An ESP32 firmware client built in PlatformIO authenticates with AWS IoT Core using X.509 device certificates over TLS MQTT, publishing lock state telemetry and subscribing to signed unlock commands from a web control panel.",
+      "tradeoffs": [
+        "Used MQTT Device Shadows in AWS IoT Core so desired vs. reported lock states stay reconciled even after brief Wi-Fi drops.",
+        "Stored device credentials in dedicated flash partitions rather than hardcoded source files to keep firmware builds auditable."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "kandado-rig",
+          "label": "Hardware // ESP32 & Solenoid Test Rig",
+          "caption": "Kandado breadboard and relay actuator assembly communicating with AWS IoT Core over TLS MQTT.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "tuklascope",
+      "index": "06",
+      "title": "TuklaScope",
+      "featured": false,
+      "category": ["AI", "Full-Stack"],
+      "year": "2025",
+      "awardOrTag": "v1.0 Archive",
+      "oneLiner": "AI-assisted discovery and visual inspection web platform migrated from Dev Journal v1.0.",
+      "role": "Full-Stack & AI Developer",
+      "timeline": "2025",
+      "stack": ["React", "TypeScript", "Python", "FastAPI", "PyTorch"],
+      "problem": "Students and researchers needed an accessible interface to run guided visual analysis without setting up local Python inference environments.",
+      "architecture": "A React + TypeScript frontend uploads target frames to a FastAPI inference service running PyTorch models, returning annotated bounding overlays and structured classification summaries.",
+      "tradeoffs": [
+        "Separated model inference behind a stateless FastAPI worker to keep the frontend bundle lightweight and responsive.",
+        "Resized images client-side before upload to cut inference round-trip latency on campus Wi-Fi."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "tuklascope-ui",
+          "label": "Interface // Inspection Workspace",
+          "caption": "Visual analysis workspace displaying uploaded specimens alongside confidence scores and structured notes.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "gesturix",
+      "index": "07",
+      "title": "GesturiX",
+      "featured": false,
+      "category": ["AI", "Embedded / IoT"],
+      "year": "2025",
+      "awardOrTag": "v1.0 Archive",
+      "oneLiner": "Real-time computer vision hand-gesture recognition interface for touchless system control.",
+      "role": "Computer Vision & Systems Developer",
+      "timeline": "2025",
+      "stack": ["Python", "OpenCV", "MediaPipe", "PyTorch", "C++"],
+      "problem": "Touchless hardware and presentation control often suffers from noisy frame-by-frame false triggers under uneven indoor lighting.",
+      "architecture": "Extracts 21-point hand landmarks in real time, applies temporal smoothing across sliding frame windows, and maps validated gesture sequences to host OS or serial microcontroller commands.",
+      "tradeoffs": [
+        "Used landmark-coordinate classification instead of raw CNN frame inference to sustain real-time FPS on CPU-only laptops.",
+        "Added a hold-duration debounce threshold to eliminate accidental triggers during natural hand movement."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "gesturix-tracking",
+          "label": "Vision // Real-Time Landmark Pipeline",
+          "caption": "Live hand-skeleton tracking overlay with debounced gesture state machine feedback.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    },
+    {
+      "id": "campusee",
+      "index": "08",
+      "title": "CampuSee",
+      "featured": false,
+      "category": ["Full-Stack"],
+      "year": "2025",
+      "awardOrTag": "v1.0 Archive",
+      "oneLiner": "Campus navigation and student directory web/mobile companion built for new CIT-U students and visitors.",
+      "role": "Frontend & Mobile Developer",
+      "timeline": "2025",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Flutter"],
+      "problem": "Freshmen and campus visitors frequently struggle to locate lecture rooms, laboratories, and administrative offices across multi-building university grounds.",
+      "architecture": "Organizes campus buildings, floors, and room metadata into a searchable structured directory with quick route cues and mobile-first responsive layouts.",
+      "tradeoffs": [
+        "Modeled building-and-room lookup around static indexed JSON for instant offline-friendly search without heavy map tile downloads.",
+        "Kept navigation steps text-and-landmark oriented so students can follow directions indoors where GPS accuracy degrades."
+      ],
+      "links": {
+        "github": "https://github.com/Goldenavs"
+      },
+      "images": [
+        {
+          "id": "campusee-directory",
+          "label": "Interface // Campus Room Finder",
+          "caption": "Fast building and laboratory lookup view designed for mobile-first wayfinding.",
+          "aspectRatio": "16 / 10"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "flyrank-intern",
+      "period": "2026",
+      "role": "Backend AI Engineering Intern",
+      "organization": "FlyRank (Remote)",
+      "type": "experience",
+      "outcome": "Production AI & Python Backend Pipelines",
+      "highlights": [
+        "Engineered backend AI workflows and structured LLM integration services in Python for automated content and data pipelines.",
+        "Collaborated asynchronously in a remote engineering environment with strict schema validation and API reliability standards."
+      ]
+    },
+    {
+      "id": "alliance-ojt",
+      "period": "Summer 2026",
+      "role": "Software Engineering OJT / Team PM",
+      "organization": "Alliance Software, Inc.",
+      "type": "experience",
+      "outcome": "Led 4-Intern Squad · .NET 10 Library System",
+      "highlights": [
+        "Served as Project Manager and Frontend Lead for a 4-intern engineering team delivering a full Library Catalog System.",
+        "Built server-rendered interfaces in C#, ASP.NET Razor Pages, .NET 10, and SQL Server while managing sprint milestones and code reviews."
+      ]
+    },
+    {
+      "id": "ibpap-hackit-2026",
+      "period": "2026",
+      "role": "IBPAP Can You HackIT 2026",
+      "organization": "Team L1ghtbyte",
+      "type": "achievement",
+      "outcome": "2nd Place Overall · Tingog",
+      "highlights": [
+        "Built Tingog, an offline ESP-NOW purok disaster reporting device paired with an AI triage dashboard.",
+        "Demonstrated end-to-end hardware-to-AI live alerting under zero-internet constraints."
+      ]
+    },
+    {
+      "id": "cebi-hacks",
+      "period": "2026",
+      "role": "Mactan-Cebu International Airport CEB-i Hacks",
+      "organization": "Team D4rkbyte",
+      "type": "achievement",
+      "outcome": "Top 10 Finalist",
+      "highlights": [
+        "Designed and pitched a rapid airport operations prototype alongside Team D4rkbyte against regional university and industry squads."
+      ]
+    },
+    {
+      "id": "cpp-geas-2026",
+      "period": "2026",
+      "role": "C++ CPE Challenge (UC Main) & TEKNOY GEAS Gauntlet",
+      "organization": "CIT-U Computer Engineering Representative",
+      "type": "achievement",
+      "outcome": "Competitive C++ & Engineering Quizzer",
+      "highlights": [
+        "Represented CIT-U in timed C++ algorithmic problem-solving at UC Main and multidisciplinary engineering fundamentals in the TEKNOY GEAS Gauntlet 2026."
+      ]
+    },
+    {
+      "id": "datacamp-ai-fundamentals",
+      "period": "2026",
+      "role": "AI Fundamentals Certification",
+      "organization": "DataCamp",
+      "type": "certification",
+      "outcome": "Certified · Applied AI Foundations",
+      "highlights": [
+        "Completed DataCamp's AI Fundamentals certification covering generative AI workflows, prompt engineering, evaluation, and responsible deployment."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "index": "01",
+      "title": "Web & Mobile",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "React Native (Expo)",
+        "Flutter",
+        "C# / ASP.NET"
+      ]
+    },
+    {
+      "index": "02",
+      "title": "AI, Backend & Data",
+      "items": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Gemini API",
+        "PyTorch",
+        "PostgreSQL",
+        "Supabase",
+        "Neo4j",
+        "SQL"
+      ]
+    },
+    {
+      "index": "03",
+      "title": "Embedded & Hardware",
+      "items": [
+        "ESP32 / ESP32-S3",
+        "LoRa (SX1276/SX1262)",
+        "ESP-NOW",
+        "C/C++",
+        "PlatformIO",
+        "AWS IoT Core",
+        "KiCad / Fusion 360"
+      ]
+    }
+  ],
+  "lore": [
+    {
+      "id": "zero-to-lead",
+      "tag": "01 // ORIGIN",
+      "title": "Zero-to-Lead Origin",
+      "description": "Started from scratch debugging breadboards and C++ loops, scaling up to leading OJT squads, hackathon builds, and full-stack capstone systems."
+    },
+    {
+      "id": "discipline-training",
+      "tag": "02 // DISCIPLINE",
+      "title": "3 km Runs & Strength",
+      "description": "Consistent 3 km road runs and strength sessions keep the same compounding cadence off-screen as daily commits on GitHub."
+    },
+    {
+      "id": "hardware-motorsport",
+      "tag": "03 // CURIOSITY",
+      "title": "Hardware & Motorsport",
+      "description": "Drawn to telemetry, tight feedback loops, and mechanical precision—whether tuning LoRa link budgets or studying motorsport engineering."
+    }
+  ],
+  "devDiary": [
+    {
+      "id": "dd-01",
+      "hash": "a4f9c21",
+      "date": "2026-12-28",
+      "repo": "Goldenavs/Dev-Diary",
+      "message": "log(salbar): finalize SX1262 binary packet framing and gateway retry buffer"
+    },
+    {
+      "id": "dd-02",
+      "hash": "7c31e8b",
+      "date": "2026-12-22",
+      "repo": "Goldenavs/Dev-Diary",
+      "message": "log(dev-journal-v2): define editorial poster color tokens and portfolio.json schema"
+    },
+    {
+      "id": "dd-03",
+      "hash": "2b8d40f",
+      "date": "2026-12-15",
+      "repo": "Goldenavs/Dev-Diary",
+      "message": "log(esteroute): tighten Supabase RLS policies for municipal triage queues"
+    }
+  ],
+  "starterPrompts": [
+    "Summarize JM's top 3 technical strengths",
+    "How does SALBAR work off-grid?",
+    "What was his role at Alliance Software?"
+  ]
+}
