@@ -5,14 +5,14 @@ import type { Project } from '@/data/types';
 import { useCommandShortcut } from '@/hooks/useCommandShortcut';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { GrainOverlay } from '@/components/layout/GrainOverlay';
+import { NebulaBackground } from '@/components/layout/NebulaBackground';
 import { Navbar } from '@/components/layout/Navbar';
 import { SectionDivider } from '@/components/layout/SectionDivider';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { WorkSection } from '@/components/sections/WorkSection';
 import { AboutSection } from '@/components/sections/AboutSection';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { TimelineSection } from '@/components/sections/TimelineSection';
+import { AchievementsSection } from '@/components/sections/AchievementsSection';
 import { ProjectDrawer } from '@/components/drawers/ProjectDrawer';
 import { RecruiterQuickView } from '@/components/drawers/RecruiterQuickView';
 import { AskJMModal } from '@/components/ai/AskJMModal';
@@ -88,7 +88,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-bg-dark text-text-dark-primary">
+      <div className="relative min-h-screen bg-bg-dark text-text-dark-primary">
+        <NebulaBackground />
         <GrainOverlay />
         <Navbar
           activeSection={activeSection}
@@ -96,13 +97,13 @@ export default function App() {
           onOpenQuickView={handleOpenQuickView}
         />
 
-        <main>
+        <main className="relative z-10">
           <HeroSection onOpenAskJM={handleOpenAskJM} />
           <WorkSection onSelectProject={setSelectedProject} />
           <SectionDivider from="dark" to="paper" />
           <AboutSection />
-          <SkillsSection />
-          <TimelineSection />
+          <SectionDivider from="paper" to="dark" />
+          <AchievementsSection />
           <SectionDivider from="dark" to="paper" />
         </main>
 
