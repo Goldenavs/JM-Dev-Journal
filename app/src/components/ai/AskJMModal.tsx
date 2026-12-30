@@ -110,18 +110,21 @@ function generateGroundedReply(rawQuery: string): string {
     return `Here is ${portfolio.profile.handle}'s core technical stack from his dossier — ${breakdown}. [[project:salbar]] [[project:esteroute-ai]]`;
   }
 
-  // Awards / Hackathons / Certifications
+  // Awards / Hackathons / Competitions / Certifications
   if (
     query.includes('award') ||
     query.includes('hackathon') ||
+    query.includes('competition') ||
     query.includes('achievement') ||
     query.includes('cert') ||
     query.includes('datacamp') ||
-    query.includes('cebi')
+    query.includes('cebi') ||
+    query.includes('geas')
   ) {
-    const awards = portfolio.timeline.filter((item) => item.type !== 'experience');
-    const list = awards.map((a) => `${a.role} (${a.outcome})`).join('; ');
-    return `Notable milestones and credentials: ${list}. [[project:tingog]] [[action:resume]]`;
+    const list = portfolio.achievements
+      .map((a) => `${a.title} (${a.result}, ${a.year})`)
+      .join('; ');
+    return `Notable hackathons, competitions, and certifications: ${list}. [[project:tingog]] [[action:resume]]`;
   }
 
   // Projects overview
@@ -402,116 +405,166 @@ export function AskJMModal({
               ref={scrollContainerRef}
               className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-5"
             >
-              {messages.length === 0 ? (
-                <div className="space-y-5 py-2">
-                  <div className="space-y-2">
-                    <div className="inline-flex items-center gap-2 font-mono text-xs text-accent-primary">
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>GROUNDED PORTFOLIO BRIEFING</span>
+              <AnimatePresence mode="wait" initial={false}>
+                {messages.length === 0 ? (
+                  <motion.div
+                    key="ask-jm-empty"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }}
+                    className="space-y-5 py-2"
+                  >
+                    <div className="space-y-2">
+                      <div className="inline-flex items-center gap-2 font-mono text-xs text-accent-primary">
+                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GROUNDED PORTFOLIO BRIEFING</span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-text-dark-muted">
+                        Ask about {portfolio.profile.handle}&apos;s flagship systems, hardware &amp;
+                        AI architecture, OJT leadership, or core stack. Responses are grounded
+                        directly in his verified dossier with one-click project deep-links.
+                      </p>
                     </div>
-                    <p className="text-sm leading-relaxed text-text-dark-muted">
-                      Ask about {portfolio.profile.handle}&apos;s flagship systems, hardware &amp;
-                      AI architecture, OJT leadership, or core stack. Responses are grounded
-                      directly in his verified dossier with one-click project deep-links.
-                    </p>
-                  </div>
 
-                  <div className="space-y-2">
-                    <p className="font-mono text-[11px] tracking-[0.12em] text-text-dark-muted uppercase">
-                      Starter Prompts
-                    </p>
-                    <div className="flex flex-col gap-2">
-                      {portfolio.starterPrompts.map((prompt) => (
-                        <button
-                          key={prompt}
-                          type="button"
-                          onClick={() => submitPrompt(prompt)}
-                          className="group flex min-h-11 w-full items-center justify-between gap-3 border border-border-hairline bg-bg-elevated/60 px-4 py-2.5 text-left text-sm text-text-dark-primary transition-colors hover:border-accent-primary hover:bg-bg-elevated"
-                        >
-                          <span>{prompt}</span>
-                          <ArrowUpRight
-                            className="h-4 w-4 shrink-0 text-text-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-primary"
-                            aria-hidden="true"
-                          />
-                        </button>
-                      ))}
+                    <div className="space-y-2">
+                      <p className="font-mono text-[11px] tracking-[0.12em] text-text-dark-muted uppercase">
+                        Starter Prompts
+                      </p>
+                      <div className="flex flex-col gap-2">
+                        {portfolio.starterPrompts.map((prompt, idx) => (
+                          <motion.button
+                            key={prompt}
+                            type="button"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: 0.16,
+                              delay: 0.04 * idx,
+                              ease: [0.2, 0.8, 0.2, 1],
+                            }}
+                            whileHover={{ x: 2 }}
+                            whileTap={{ scale: 0.99 }}
+                            onClick={() => submitPrompt(prompt)}
+                            className="group flex min-h-11 w-full items-center justify-between gap-3 border border-border-hairline bg-bg-elevated/60 px-4 py-2.5 text-left text-sm text-text-dark-primary transition-colors hover:border-accent-primary hover:bg-bg-elevated"
+                          >
+                            <span>{prompt}</span>
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-text-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-primary"
+                              aria-hidden="true"
+                            />
+                          </motion.button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {messages.map((message) => {
-                    if (message.role === 'user') {
-                      return (
-                        <div key={message.id} className="flex justify-end">
-                          <div className="max-w-[85%] border border-accent-primary/40 bg-accent-primary/10 px-4 py-2.5 text-sm text-text-dark-primary">
-                            {message.content}
-                          </div>
-                        </div>
-                      );
-                    }
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="ask-jm-thread"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.14 }}
+                    className="space-y-4"
+                  >
+                    <AnimatePresence initial={false}>
+                      {messages.map((message) => {
+                        if (message.role === 'user') {
+                          return (
+                            <motion.div
+                              key={message.id}
+                              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                              transition={{ duration: 0.17, ease: [0.2, 0.8, 0.2, 1] }}
+                              className="flex justify-end"
+                            >
+                              <div className="max-w-[85%] border border-accent-primary/40 bg-accent-primary/10 px-4 py-2.5 text-sm text-text-dark-primary">
+                                {message.content}
+                              </div>
+                            </motion.div>
+                          );
+                        }
 
-                    const { cleanText, actions } = parseMessageContent(message.content);
-                    return (
-                      <div key={message.id} className="flex justify-start">
-                        <div className="max-w-[92%] space-y-3 border border-border-hairline bg-bg-elevated px-4 py-3 text-sm leading-relaxed text-text-dark-primary">
-                          <div className="font-mono text-[11px] tracking-[0.12em] text-text-dark-muted uppercase">
-                            JM Dossier
-                          </div>
-                          <p className="text-text-dark-primary/95">{cleanText}</p>
-                          {actions.length > 0 && (
-                            <div className="flex flex-wrap gap-2 pt-1">
-                              {actions.map((action) =>
-                                action.type === 'project' ? (
-                                  <button
-                                    key={action.projectId}
-                                    type="button"
-                                    onClick={() => handleProjectDeepLink(action.projectId)}
-                                    className="inline-flex min-h-11 items-center gap-1.5 border border-accent-primary bg-accent-primary/15 px-3.5 py-2 font-mono text-xs font-medium text-accent-hover transition-colors hover:bg-accent-primary hover:text-bg-dark"
-                                  >
-                                    <span>{action.label}</span>
-                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                  </button>
-                                ) : (
-                                  <a
-                                    key="action-resume"
-                                    href={portfolio.profile.resumeUrl}
-                                    download
-                                    className="inline-flex min-h-11 items-center gap-1.5 border border-accent-primary bg-accent-primary/15 px-3.5 py-2 font-mono text-xs font-medium text-accent-hover transition-colors hover:bg-accent-primary hover:text-bg-dark"
-                                  >
-                                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                                    <span>{action.label}</span>
-                                  </a>
-                                ),
+                        const { cleanText, actions } = parseMessageContent(message.content);
+                        return (
+                          <motion.div
+                            key={message.id}
+                            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                            transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+                            className="flex justify-start"
+                          >
+                            <div className="max-w-[92%] space-y-3 border border-border-hairline bg-bg-elevated px-4 py-3 text-sm leading-relaxed text-text-dark-primary">
+                              <div className="font-mono text-[11px] tracking-[0.12em] text-text-dark-muted uppercase">
+                                JM Dossier
+                              </div>
+                              <p className="text-text-dark-primary/95">{cleanText}</p>
+                              {actions.length > 0 && (
+                                <div className="flex flex-wrap gap-2 pt-1">
+                                  {actions.map((action) =>
+                                    action.type === 'project' ? (
+                                      <motion.button
+                                        key={action.projectId}
+                                        type="button"
+                                        whileHover={{ y: -1 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        onClick={() => handleProjectDeepLink(action.projectId)}
+                                        className="inline-flex min-h-11 items-center gap-1.5 border border-accent-primary bg-accent-primary/15 px-3.5 py-2 font-mono text-xs font-medium text-accent-hover transition-colors hover:bg-accent-primary hover:text-bg-dark"
+                                      >
+                                        <span>{action.label}</span>
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                      </motion.button>
+                                    ) : (
+                                      <motion.a
+                                        key="action-resume"
+                                        whileHover={{ y: -1 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        href={portfolio.profile.resumeUrl}
+                                        download
+                                        className="inline-flex min-h-11 items-center gap-1.5 border border-accent-primary bg-accent-primary/15 px-3.5 py-2 font-mono text-xs font-medium text-accent-hover transition-colors hover:bg-accent-primary hover:text-bg-dark"
+                                      >
+                                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <span>{action.label}</span>
+                                      </motion.a>
+                                    ),
+                                  )}
+                                </div>
                               )}
                             </div>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                          </motion.div>
+                        );
+                      })}
 
-                  {isThinking && (
-                    <div
-                      className="flex justify-start"
-                      aria-live="polite"
-                      aria-label="Generating response"
-                    >
-                      <div className="inline-flex items-center gap-1.5 border border-border-hairline bg-bg-elevated px-4 py-3">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary" />
-                        <span
-                          className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary"
-                          style={{ animationDelay: '100ms' }}
-                        />
-                        <span
-                          className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary"
-                          style={{ animationDelay: '200ms' }}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                      {isThinking && (
+                        <motion.div
+                          key="ask-jm-thinking"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.14 }}
+                          className="flex justify-start"
+                          aria-live="polite"
+                          aria-label="Generating response"
+                        >
+                          <div className="inline-flex items-center gap-1.5 border border-border-hairline bg-bg-elevated px-4 py-3">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary" />
+                            <span
+                              className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary"
+                              style={{ animationDelay: '100ms' }}
+                            />
+                            <span
+                              className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary"
+                              style={{ animationDelay: '200ms' }}
+                            />
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Input Form */}
