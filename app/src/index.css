@@ -1,33 +1,33 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --bg-dark: #0D0D0D;
+  --bg-dark: #0d0d0d;
   --bg-elevated: #161616;
   --border-hairline: #262626;
-  --bg-paper: #ECEAE4;
-  --text-dark-primary: #EDEDED;
-  --text-dark-muted: #9A9A9A;
+  --bg-paper: #eceae4;
+  --text-dark-primary: #ededed;
+  --text-dark-muted: #9a9a9a;
   --text-paper-primary: #161616;
   --text-paper-muted: #575550;
-  --accent-primary: #D95F2B;
-  --accent-hover: #EA7340;
+  --accent-primary: #d95f2b;
+  --accent-hover: #ea7340;
 }
 
 @theme {
-  --color-bg-dark: #0D0D0D;
+  --color-bg-dark: #0d0d0d;
   --color-bg-elevated: #161616;
   --color-border-hairline: #262626;
-  --color-bg-paper: #ECEAE4;
-  --color-text-dark-primary: #EDEDED;
-  --color-text-dark-muted: #9A9A9A;
+  --color-bg-paper: #eceae4;
+  --color-text-dark-primary: #ededed;
+  --color-text-dark-muted: #9a9a9a;
   --color-text-paper-primary: #161616;
   --color-text-paper-muted: #575550;
-  --color-accent-primary: #D95F2B;
-  --color-accent-hover: #EA7340;
+  --color-accent-primary: #d95f2b;
+  --color-accent-hover: #ea7340;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
