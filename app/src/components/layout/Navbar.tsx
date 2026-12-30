@@ -10,9 +10,9 @@ export interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'about', label: 'About', href: '#about' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'achievements', label: 'Achievements', href: '#achievements' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ] as const;
 
@@ -40,9 +40,14 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-hairline bg-bg-dark/85 backdrop-blur-md">
+    <motion.header
+      initial={{ y: -12, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+      className="sticky top-0 z-40 border-b border-border-hairline/80 bg-bg-dark/75 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: Monochrome Brand Mark */}
+        {/* Left: Minimalist Monochrome Brand Mark */}
         <a
           href="#hero"
           onClick={() => setMobileOpen(false)}
@@ -84,14 +89,17 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
 
         {/* Right: Desktop Utility & Primary AI Trigger */}
         <div className="hidden items-center gap-2 md:flex">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.14 }}
             onClick={onOpenQuickView}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline px-3 text-xs font-medium text-text-dark-muted transition-colors duration-150 hover:border-text-dark-muted/60 hover:bg-bg-elevated hover:text-text-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline px-3 text-xs font-medium text-text-dark-muted transition-colors duration-150 hover:border-text-dark-muted/60 hover:bg-bg-elevated/80 hover:text-text-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
           >
             <Zap className="h-3.5 w-3.5 text-accent-primary" aria-hidden="true" />
             <span>Quick View</span>
-          </button>
+          </motion.button>
 
           <a
             href={portfolio.profile.resumeUrl}
@@ -103,29 +111,33 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.14 }}
             onClick={() => onOpenAskJM()}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-accent-primary px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-accent-primary px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Ask JM</span>
             <kbd className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-tight text-white/95">
               ⌘K
             </kbd>
-          </button>
+          </motion.button>
         </div>
 
         {/* Mobile Controls (< 768px) */}
         <div className="flex items-center gap-2 md:hidden">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             onClick={() => handleMobileAction(() => onOpenAskJM())}
             className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-accent-primary px-3.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Ask JM</span>
-          </button>
+          </motion.button>
 
           <button
             type="button"
@@ -133,7 +145,7 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-border-hairline bg-bg-elevated text-text-dark-primary transition-colors duration-150 hover:border-accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
+            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-border-hairline bg-bg-elevated/80 text-text-dark-primary transition-colors duration-150 hover:border-accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -153,7 +165,7 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
-            className="overflow-hidden border-t border-border-hairline bg-bg-dark md:hidden"
+            className="overflow-hidden border-t border-border-hairline bg-bg-dark/95 backdrop-blur-md md:hidden"
           >
             <nav
               aria-label="Mobile navigation"
@@ -212,6 +224,6 @@ export function Navbar({ activeSection, onOpenAskJM, onOpenQuickView }: NavbarPr
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
